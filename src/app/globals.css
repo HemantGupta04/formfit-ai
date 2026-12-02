@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Semantic tokens as RGB triplets (see tailwind.config.ts). */
+  --background: 247 249 252;
+  --foreground: 15 23 42;
+  --card: 255 255 255;
+  --muted: 241 245 249;
+  --muted-foreground: 71 85 105;
+  --border: 215 222 233;
+  --primary: 29 78 216;
+  --primary-foreground: 255 255 255;
+  --accent: 235 242 255;
+  --accent-foreground: 30 64 175;
+  --success: 21 128 61;
+  --success-soft: 236 253 243;
+  --warning: 161 72 7;
+  --warning-soft: 255 247 226;
+  --destructive: 185 28 28;
+  --destructive-soft: 254 240 240;
+  --ring: 29 78 216;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--ring));
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  /* 48px minimum tap targets; 16px text prevents iOS zoom-on-focus. */
+  .btn {
+    @apply inline-flex min-h-12 select-none items-center justify-center gap-2 rounded-xl px-5 text-base font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+  .btn-secondary {
+    @apply btn border border-border bg-card text-foreground hover:bg-muted;
+  }
+  .btn-ghost {
+    @apply btn text-accent-foreground hover:bg-accent;
+  }
+  .input {
+    @apply min-h-12 w-full rounded-xl border border-border bg-card px-3.5 text-base text-foreground placeholder:text-muted-foreground;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-foreground;
+  }
+  .card {
+    @apply rounded-2xl border border-border bg-card shadow-sm;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+}
